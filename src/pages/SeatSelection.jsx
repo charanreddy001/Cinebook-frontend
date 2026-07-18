@@ -206,6 +206,16 @@ function groupByRow(seats) {
     if (!map[row]) map[row] = [];
     map[row].push(s);
   });
+
+  // Sort seats within each row by their numeric seat number (A1, A2, ... A10)
+  Object.values(map).forEach((rowSeats) => {
+    rowSeats.sort((a, b) => {
+      const numA = parseInt(a.seat?.seatNumber?.replace(/\D/g, ""), 10) || 0;
+      const numB = parseInt(b.seat?.seatNumber?.replace(/\D/g, ""), 10) || 0;
+      return numA - numB;
+    });
+  });
+
   return Object.entries(map).sort(([a], [b]) => a.localeCompare(b));
 }
 
